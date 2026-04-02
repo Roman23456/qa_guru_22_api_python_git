@@ -4,7 +4,7 @@ import requests
 import random
 from jsonschema import validate
 
-from shemas.change_club import change_club
+from shemas.change_club_schema import change_club
 
 BASE_URL = "https://book-club.qa.guru/api/v1/"
 CLUB_ID = 504
