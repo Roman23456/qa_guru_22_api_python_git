@@ -1,9 +1,11 @@
-
 import requests
 from faker import Faker
 from jsonschema import validate
-from shemas.registration_shema import registration_schema, registration_schema_error_name, \
-    registration_schema_error_content_type_text_html
+from shemas.registration_shema import (
+    registration_schema,
+    registration_schema_error_name,
+    registration_schema_error_content_type_text_html,
+)
 
 API_URL = "https://book-club.qa.guru/api/v1/users/register/"
 fake = Faker()
@@ -71,7 +73,7 @@ def test_error_content_type_text_html_auth():
     request_body = {"username": USERNAME, "password": PASSWORD}
     headers = {"content-type": "text/html"}
 
-    response = requests.post(API_URL, headers=headers,json=request_body)
+    response = requests.post(API_URL, headers=headers, json=request_body)
 
     print("\nStatus code:", response.status_code)
     print("Headers:", response.headers)
@@ -82,9 +84,4 @@ def test_error_content_type_text_html_auth():
     body = response.json()
     validate(body, schema=registration_schema_error_content_type_text_html)
 
-    assert body["detail"] == "Unsupported media type \"text/html\" in request."
-
-
-
-
-
+    assert body["detail"] == 'Unsupported media type "text/html" in request.'

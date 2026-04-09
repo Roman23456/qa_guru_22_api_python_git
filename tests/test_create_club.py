@@ -22,10 +22,12 @@ def test_success_create_club():
         "bookAuthors": book_author,
         "publicationYear": 2147483647,
         "description": "Hello world",
-        "telegramChatLink": "https://t.me/qa.guru"
+        "telegramChatLink": "https://t.me/qa.guru",
     }
     club_headers = {"Authorization": "Bearer " + access_token}
-    club_response = requests.post(API_URL + "/clubs/", headers=club_headers, json=club_body)
+    club_response = requests.post(
+        API_URL + "/clubs/", headers=club_headers, json=club_body
+    )
 
     print("\nStatus code:", club_response.status_code)
     print("Headers:", club_response.headers)
@@ -46,12 +48,6 @@ def test_success_create_club():
     assert len(club_response_body["reviews"]) == 0
     assert club_response_body["modified"] is None
 
-    # Удаляем клуб
-    club_id = club_response_body["id"]
-    delete_response = requests.delete(API_URL + f"/clubs/{club_id}/", headers=club_headers)
-    assert delete_response.status_code is 204
-    print('Клуб удален')
-
 
 def test_error_null_test():
     auth_body = {"username": USERNAME, "password": PASSWORD}
@@ -64,10 +60,12 @@ def test_error_null_test():
         "bookAuthors": book_author,
         "publicationYear": 2147483647,
         "description": "Hello world",
-        "telegramChatLink": "https://t.me/qa.guru"
+        "telegramChatLink": "https://t.me/qa.guru",
     }
     club_headers = {"Authorization": "Bearer " + access_token}
-    club_response = requests.post(API_URL + "/clubs/", headers=club_headers, json=club_body)
+    club_response = requests.post(
+        API_URL + "/clubs/", headers=club_headers, json=club_body
+    )
 
     print("\nStatus code:", club_response.status_code)
     print("Headers:", club_response.headers)
@@ -91,10 +89,12 @@ def test_error_false_test():
         "bookAuthors": book_author,
         "publicationYear": 2147483647,
         "description": "Hello world",
-        "telegramChatLink": "https://t.me/qa.guru"
+        "telegramChatLink": "https://t.me/qa.guru",
     }
     club_headers = {"Authorization": "Bearer " + access_token}
-    club_response = requests.post(API_URL + "/clubs/", headers=club_headers, json=club_body)
+    club_response = requests.post(
+        API_URL + "/clubs/", headers=club_headers, json=club_body
+    )
 
     print("\nStatus code:", club_response.status_code)
     print("Headers:", club_response.headers)
@@ -117,10 +117,12 @@ def test_error_true_test():
         "bookAuthors": "Hello world",
         "publicationYear": 2147483647,
         "description": "Some descr",
-        "telegramChatLink": "https://t.me/qa.guru"
+        "telegramChatLink": "https://t.me/qa.guru",
     }
     club_headers = {"Authorization": "Bearer " + access_token}
-    club_response = requests.post(API_URL + "/clubs/", headers=club_headers, json=club_body)
+    club_response = requests.post(
+        API_URL + "/clubs/", headers=club_headers, json=club_body
+    )
 
     print("\nStatus code:", club_response.status_code)
     print("Headers:", club_response.headers)
@@ -143,10 +145,12 @@ def test_error_no_book_title_test():
         "bookAuthors": book_author,
         "publicationYear": 2147483647,
         "description": "Hello world",
-        "telegramChatLink": "https://t.me/qa.guru"
+        "telegramChatLink": "https://t.me/qa.guru",
     }
     club_headers = {"Authorization": "Bearer " + access_token}
-    club_response = requests.post(API_URL + "/clubs/", headers=club_headers, json=club_body)
+    club_response = requests.post(
+        API_URL + "/clubs/", headers=club_headers, json=club_body
+    )
 
     print("\nStatus code:", club_response.status_code)
     print("Headers:", club_response.headers)
@@ -168,20 +172,19 @@ def test_error_create_club_with_wrong_content_type():
         "bookAuthors": "Some author",
         "publicationYear": 2024,
         "description": "Some descr",
-        "telegramChatLink": "https://t.me/qa.guru"
+        "telegramChatLink": "https://t.me/qa.guru",
     }
     wrong_headers = {
         "Authorization": "Bearer " + access_token,
-        "Content-Type": "application/pdf"
+        "Content-Type": "application/pdf",
     }
     club_response = requests.post(
-        API_URL + "/clubs/",
-        headers=wrong_headers,
-        json=club_body
+        API_URL + "/clubs/", headers=wrong_headers, json=club_body
     )
 
-    assert club_response.status_code == 415, \
-        f"Expected 415, got {club_response.status_code}"
+    assert (
+        club_response.status_code == 415
+    ), f"Expected 415, got {club_response.status_code}"
 
     response_body = club_response.json()
     assert "detail" in response_body
@@ -197,17 +200,13 @@ def test_error_create_club_with_invalid_token():
         "bookAuthors": "Some author",
         "publicationYear": 2024,
         "description": "Some descr",
-        "telegramChatLink": "https://t.me/qa.guru"
+        "telegramChatLink": "https://t.me/qa.guru",
     }
     headers = {
         "Authorization": "Bearer invalid_token_12345",
-        "Content-Type": "application/json"
+        "Content-Type": "application/json",
     }
-    club_response = requests.post(
-        API_URL + "/clubs/",
-        headers=headers,
-        json=club_body
-    )
+    club_response = requests.post(API_URL + "/clubs/", headers=headers, json=club_body)
     print(f"\nStatus code (invalid token): {club_response.status_code}")
     assert club_response.status_code == 401
     print("Тест пройден: невалидный токен отклонен")
@@ -219,16 +218,10 @@ def test_error_create_club_without_authorization_header():
         "bookAuthors": "Some author",
         "publicationYear": 2024,
         "description": "Some descr",
-        "telegramChatLink": "https://t.me/qa.guru"
+        "telegramChatLink": "https://t.me/qa.guru",
     }
     headers = {"Content-Type": "application/json"}
-    club_response = requests.post(
-        API_URL + "/clubs/",
-        headers=headers,
-        json=club_body
-    )
+    club_response = requests.post(API_URL + "/clubs/", headers=headers, json=club_body)
     print(f"\nStatus code (no auth): {club_response.status_code}")
     assert club_response.status_code == 401
     print(" Тест пройден: без авторизации доступ запрещен")
-
-

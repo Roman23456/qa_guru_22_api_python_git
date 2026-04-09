@@ -1,9 +1,16 @@
 import requests
 from jsonschema import validate
-from shemas.auth_schema import success_auth, wrong_credentials_auth, unsupported_media_type, \
-    missing_field_error_schema_user, missing_field_error_schema_password, \
-    null_password_error_schema, null_user_error_schema, true_password_error_schema, \
-    true_username_error_schema
+from shemas.auth_schema import (
+    success_auth,
+    wrong_credentials_auth,
+    unsupported_media_type,
+    missing_field_error_schema_user,
+    missing_field_error_schema_password,
+    null_password_error_schema,
+    null_user_error_schema,
+    true_password_error_schema,
+    true_username_error_schema,
+)
 
 API_URL = "https://book-club.qa.guru/api/v1/auth/token/"
 USERNAME = "Roman"
@@ -184,7 +191,7 @@ def test_wrong_content_type_auth():
     body = response.json()
     validate(body, schema=unsupported_media_type)
 
-    assert body["detail"] == "Unsupported media type \"image/png\" in request."
+    assert body["detail"] == 'Unsupported media type "image/png" in request.'
 
 
 def test_wrong_accept_type_auth():
@@ -220,4 +227,4 @@ def test_wrong_content_type_text_html_auth():
     body = response.json()
     validate(body, schema=unsupported_media_type)
 
-    assert body["detail"] == "Unsupported media type \"text/html\" in request."
+    assert body["detail"] == 'Unsupported media type "text/html" in request.'
